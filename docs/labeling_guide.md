@@ -11,12 +11,24 @@ the model those errors. Even a 1:1000 map has a positional tolerance of tens of 
 
 ## Rules
 
-1. **Zoom in until pixels are visible** (about 1:10 in QGIS) and trace the **visible roof edge** in the orthophoto,
-   not a footprint from another map. On an ortho that is not a true ortho, roof and footprint do not coincide; the
-   roof is what the model sees.
+1. **Digitize at pixel level, but keep the building's shape.**
+   - Zoom in until pixels are clearly visible: from about **1:10 up to 1000:1** (one 10 cm pixel shown very large)
+     to place each vertex exactly on the roof edge.
+   - **Keep the building's shape; do not trace the pixel staircase.** Straight walls stay straight lines with
+     vertices only at real corners, and right angles stay right angles. Pixel level decides *where* the edge is,
+     not every pixel step.
+   - Zoom back out regularly to check that the polygon still matches the building as a whole (outline, where one
+     building ends and the next begins).
+   - Trace the **visible outer roof edge** in the orthophoto, not a footprint from another map, and use this same
+     edge rule everywhere. On an ortho that is not a true ortho, roof and footprint do not coincide; the roof is
+     what the model sees.
 2. **One building = one polygon.** Attached units each get their own polygon (a shophouse block of 4 units = 4 polygons).
    Shared walls should be one line: snap to the neighbour's vertices (QGIS snapping + topological editing).
-3. **Roofs under trees:** digitize the full footprint as if the tree were not there.
+3. **Buildings partly covered by trees.**
+   - Tree covers a small part of the roof: digitize the full building shape, following the visible walls and
+     corners, as if the tree were not there.
+   - Tree covers **about half of the roof or more**: digitize **only the visible part** of the building. Labeling a
+     large area of canopy as building teaches the model that trees are buildings, which damages training.
 4. **Courtyards:** a building with an inner courtyard gets an interior ring.
 5. **Completeness:** inside a split area, every building must be labeled. An unlabeled building teaches the model
    "this is not a building" (omission noise).

@@ -95,7 +95,10 @@ The repository contains code only. To train you need:
 Labeling rules in one line each (details in the guide):
 
 - One building = one polygon; attached units are separate polygons (a 4-unit shophouse = 4 polygons).
-- Digitize the visible roof edge, zoomed in (~1:10). Buildings under trees: full footprint, as if the tree were absent.
+- Digitize the visible roof edge at pixel level (zoom 1:10 up to 1000:1), but keep the building's shape: straight
+  walls, vertices only at real corners, no pixel staircase.
+- Trees: if a tree covers a small part of the roof, digitize the full building; if it covers about half of the roof
+  or more, digitize only the visible part (otherwise the model learns that canopy is building).
 - Inside a split area, **every** building must be labeled. Unlabeled areas (rice fields, fields) teach the model "not a building".
 - Keep the validation area fixed while adding training areas, so runs stay comparable.
 
@@ -150,6 +153,7 @@ unet_training/              ACTIVE pipeline (run from this folder)
   buat_dataset_unet.py, train_unet_bangunan_v2.py, prediksi_unet.py, prediksi_unet_v2.py,
   unet_common.py, transforms_bangunan.py
                               modules imported by the scripts above (do not delete)
+unet_v3_ndsm_closed/        U-Net RGB + nDSM (closed track, working scripts kept for reuse)
 lod1/                       LoD1 helpers (see docs/lod1_3dfier.md)
   config_lod1.example.yml     3dfier config without point-cloud classification
   pdal_boundary_example.bat   real LiDAR coverage per LAS (pdal info --boundary)
@@ -270,7 +274,7 @@ python prediksi_unet_v2_3_full.py --ortho "<ortho>.tif" ^
   so rerunning with other post-processing options does not repeat inference. Force with `--force-infer`.
 - `--area <polygons.gpkg>` limits inference and post-processing to the polygons. **All polygons in the file are
   merged**; the `split` field is ignored. To process only the test area, export those polygons first.
-  `--split` does not exist in this script.
+  `--split` does not exist in this script (only in the v3 script).
 - The CRS is written as the ortho's EPSG code (`--epsg` to force).
 - Do **not** feed an ortho finer than ~5 cm without resampling; the model was trained at 0.1 m with ±30% scale
   augmentation (E12). The script resamples automatically.
@@ -400,7 +404,7 @@ Footprints + LiDAR → CityGML/CityJSON with 3dfier, no point-cloud classificati
 |---|---|---|
 | IoU flat (~0.08), loss not falling, 0.0 min/epoch | iterations per epoch < `--accum`, optimizer never steps | `--batch 4 --accum 1`; batch ≤ train tiles |
 | Training exits with no message | native crash (CUDA/driver) in `loss.backward()` | run with `python -X faulthandler`; restart the PC and rerun the same command (worked). If it repeats, try `--no-amp`, update the NVIDIA driver |
-| `error: unrecognized arguments: --split test` | `--split` only exists in the discontinued v3 script; extra options are forwarded to v2_3 | export the test polygons and pass them with `--area` |
+| `error: unrecognized arguments: --split test` | `--split` only exists in the v3 script (`unet_v3_ndsm_closed/`); in v2_3_full extra options are forwarded to v2_3 | export the test polygons and pass them with `--area` |
 | Inference processes far more than expected | `--area` merges all polygons in the file | pass a file with only the wanted polygons |
 | Dataset uses the wrong layer | GPKG with several layers; the dataset script reads the first | export the `bangunan` layer to its own file |
 | "Unknown CRS", EPSG read as LOCAL_CS | `PROJ_LIB` points to an old proj.db | `set PROJ_LIB=` and `set PROJ_DATA=` |
@@ -462,7 +466,8 @@ was slightly higher than RGB-only (0.832 / 0.245 / 0.322 vs 0.821 / 0.237 / 0.31
   difference on the rice-field false positives.
 
 It may be worth reopening only when labels are clean and a trustworthy nDSM of the same source exists for both
-training and target areas. The v3 scripts are not included in this repository.
+training and target areas. The v3 scripts are kept in [unet_v3_ndsm_closed/](unet_v3_ndsm_closed/) with
+instructions, for anyone who wants to try.
 
 ---
 
