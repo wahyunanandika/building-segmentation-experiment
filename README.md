@@ -136,6 +136,7 @@ README.md
 requirements.txt
 THIRD_PARTY.md
 docs/
+  references.md             all 71 references (same numbering as the project report)
   experiment_history.md     E1–E32: what was tried, evidence, status
   labeling_guide.md         how to digitize training labels
   lod1_3dfier.md            footprints + LiDAR -> LoD1 (3dfier), step by step
@@ -473,26 +474,20 @@ instructions, for anyone who wants to try.
 
 ## 12. References
 
-1. Ronneberger, Fischer, Brox (2015). U-Net. https://arxiv.org/abs/1505.04597
-2. qubvel — Open Cities AI Challenge, 1st place solution. https://github.com/qubvel/open-cities-challenge
-3. segmentation_models.pytorch. https://github.com/qubvel-org/segmentation_models.pytorch
-4. Sirko et al. (2021). Continental-Scale Building Detection from High Resolution Satellite Imagery (Google Open Buildings; edge weighting). https://arxiv.org/abs/2107.12283
-5. Iglovikov et al. (2018). TernausNetV2 (body / border / contact). https://arxiv.org/abs/1806.00844
-6. Arbeláez, Maire, Fowlkes, Malik (2009/2011). From Contours to Regions; Contour Detection and Hierarchical Image Segmentation (OWT-UCM). https://vision.ics.uci.edu/papers/ArbelaezMFM_CVPR_2009
-7. Girard et al. (2021). Polygonal Building Extraction by Frame Field Learning. https://arxiv.org/abs/2004.14875
-8. Mnih, Hinton (2012). Learning to Label Aerial Images from Noisy Data. ICML. https://icml.cc/imls/conferences/2012/papers/318.pdf
-9. Fobi et al. (2020). Learning to segment from misaligned and partial labels. https://arxiv.org/abs/2005.13180
-10. Data-Centric Benchmark for Label Noise Estimation and Ranking in Remote Sensing Binary Building Segmentation (2026). Neurocomputing 705. https://arxiv.org/abs/2603.00604
-11. iSAGE (2026). Human-in-the-loop RS segmentation via sparse point supervision. https://arxiv.org/abs/2606.10136
-12. Neupane, Aryal, Rajabifard (2025). Fine-Tuning-Based Transfer Learning for Building Extraction from Off-Nadir Images. Remote Sens. 17, 1251. https://doi.org/10.3390/rs17071251
-13. Shapely `coverage_clean`. https://shapely.readthedocs.io/en/stable/reference/shapely.coverage_clean.html
-14. GRASS GIS `v.clean` (rmarea). https://manpages.debian.org/testing/grass-doc/v.clean.1grass.en.html
-15. Ledoux et al. (2021). 3dfier: automatic reconstruction of 3D city models. JOSS 6(57), 2866. https://github.com/tudelft3d/3dfier
-16. Biljecki, Ledoux, Stoter (2016). An improved LOD specification for 3D building models. CEUS. https://3d.bk.tudelft.nl/hledoux/pdfs/16_ceus_lod_specs.pdf
-17. Weir et al. (2019). SpaceNet MVOI (SpaceNet 4). https://arxiv.org/abs/1903.12239
-18. buildingregulariser. https://pypi.org/project/buildingregulariser/
+The full list (71 entries, same numbering as the project report) is in **[docs/references.md](docs/references.md)**,
+grouped by topic. The ones this README relies on most:
 
-A longer reference list (≈70 entries) is in the Indonesian project report (not included in this repository).
+| Topic | References |
+|---|---|
+| U-Net, encoders, training recipe | [1] U-Net · [2] EfficientNet · [3] SE-ResNeXt · [4] Open Cities 1st place · [6] segmentation_models.pytorch · [9] Google Open Buildings (edge weighting) |
+| body / border / contact | [10] TernausNetV2 · [11] SpaceNet 4 · [12] DSB 2018 topcoders |
+| v2_3 post-processing | [13] OWT-UCM · [15] Frame Field Learning · [16] scikit-image |
+| Coverage cleaning, regularization | [19] buildingregulariser · [24] QGIS Vector coverage · [25] Shapely coverage_clean · [27] neighbour orientation |
+| Label quality | [60] Mnih & Hinton · [61] Fobi et al. · [62] label-noise benchmark 2026 · [63] iSAGE · [64] Neupane et al. · [70] Marmanis et al. · [71] AutoCorrect |
+| Label cleaning thresholds | [66] GRASS v.clean · [67] 10% overlap criterion |
+| LoD1 | [28] 3dfier · [29] 3dfier LoD1 tutorial · [32] LoD specification · [34] cjio · [38] PDAL |
+| nDSM (closed v3) | [45] Buyukdemircioglu et al. · [46] Sun et al. · [47] Liu et al. · [57] Audebert et al. · [69] Kuper et al. |
+| SAM3 (discontinued) | [21]–[23] project research notes |
 
 ---
 
