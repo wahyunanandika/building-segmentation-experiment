@@ -1,0 +1,19 @@
+# Install PyTorch with CUDA first (see README section 4), e.g.:
+#   python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# Tested: Python 3.11.9, torch 2.9.1+cu128, Windows 11.
+
+numpy
+scipy
+pillow
+rasterio
+geopandas
+pyogrio
+shapely>=2.2          # coverage_clean needs GEOS >= 3.14
+scikit-image
+segmentation-models-pytorch
+albumentations==2.0.8 # last MIT-licensed release
+buildingregulariser
+
+# LoD1 helpers (lod1/)
+cjio
+pyyaml

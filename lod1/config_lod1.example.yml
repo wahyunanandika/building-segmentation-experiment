@@ -1,0 +1,31 @@
+# 3dfier config for LoD1.2 WITHOUT point-cloud classification.
+# Based on the official example config (https://tudelft3d.github.io/3dfier/generate_lod1.html).
+# Replace the two paths. Use forward slashes on Windows.
+input_polygons:
+  - datasets:
+      - "<hasil>/kecamatan_siku.gpkg"        # first run: all footprints; second run: footprint_dalam_las.gpkg
+    uniqueid: id
+    lifting: Building
+
+lifting_options:
+  Building:
+    roof:
+      height: percentile-90                   # close to the ridge; percentile-50 = mid-roof
+    ground:
+      height: percentile-10
+    lod: 1
+    floor: true
+    inner_walls: true                         # walls between attached buildings
+    triangulate: false
+
+input_elevation:
+  - datasets:
+      - "<lidar>/kecamatan.las"
+    thinning: 0                               # use all points
+    # no use_LAS_classes / omit_LAS_classes: all points are used (LAS not classified)
+
+options:
+  building_radius_vertex_elevation: 3.0       # points within 3 m of each footprint corner are also used
+  radius_vertex_elevation: 1.0
+  threshold_jump_edges: 0.5
+  # extent: xmin, ymin, xmax, ymax            # optional, for a small test; never leave placeholders

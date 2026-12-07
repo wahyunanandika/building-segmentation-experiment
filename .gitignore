@@ -1,0 +1,41 @@
+# data and model files: never commit
+*.tif
+*.tiff
+*.ecw
+*.jp2
+*.vrt
+*.las
+*.laz
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.qmd
+*.gpkg
+*.gpkg-*
+*.json.gz
+*.city.json
+*.gml
+*.pth
+*.pt
+*.ckpt
+*.onnx
+dataset*/
+training/
+hasil/
+results/
+output*/
+*_parts/
+*_blok/
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# os / editors
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

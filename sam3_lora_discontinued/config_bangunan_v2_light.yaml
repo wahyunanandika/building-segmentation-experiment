@@ -1,0 +1,58 @@
+# Config fine-tune SAM3 bangunan v2 (light) untuk train_sam3_lora_bangunan.py (trainer v1, tidak diubah)
+# Scope LoRA SAMA dengan v1_light. Yang berubah: dataset v2, learning rate, jumlah epoch, folder output.
+# Cek 3 path bertanda <--.
+#
+# PENTING: bagian "lora" harus sama persis saat training dan saat merge (gabung_lora_ke_sam3_v2.py).
+# Bandingkan dulu dengan config v1_light di komputer lo; kalau v1_light memakai nilai lain
+# (target_modules / apply_to_*), samakan bagian lora di file ini dengan v1_light.
+
+model:
+  name: "facebook/sam3"
+  checkpoint_path: "<folder>/sam3.pt"   # <-- sam3.pt asli
+
+lora:
+  rank: 8
+  alpha: 16
+  dropout: 0.1
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "out_proj"
+  apply_to_vision_encoder: false
+  apply_to_text_encoder: false
+  apply_to_geometry_encoder: false
+  apply_to_detr_encoder: false
+  apply_to_detr_decoder: true        # hanya DETR decoder + mask decoder (scope light, muat di 16 GB)
+  apply_to_mask_decoder: true
+
+training:
+  data_dir: "<folder>"   # <-- output buat_dataset_coco_v2.py
+  data_format: "coco"
+  prompt_source: "auto"          # kategori "building" dipakai sebagai text prompt
+  num_negatives: 3
+  num_cross_negatives: 2
+  batch_size: 1
+  num_workers: 0                 # Windows: worker > 0 memicu error pickle collate_fn
+  learning_rate: 1e-5            # v1: 5e-5
+  weight_decay: 0.01
+  num_epochs: 12                 # v1: 15; v1 sudah konvergen di epoch 9
+
+bangunan:
+  bf16: true
+  grad_clip: 1.0
+  warmup_epochs: 1
+  min_lr_ratio: 0.05
+  early_stopping_patience: 3
+  early_stopping_min_delta: 0.0
+  vram_fraction: 0.95            # cegah VRAM meluap ke Shared GPU memory
+  augment:
+    enabled: true
+    hflip: 0.5
+    vflip: 0.5
+    rot90: 0.5
+    color_jitter: 0.15
+    color_p: 0.5
+
+output:
+  output_dir: "<folder>"   # <-- folder hasil
